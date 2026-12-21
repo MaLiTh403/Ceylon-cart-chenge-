@@ -1,0 +1,6 @@
+{
+  "name": "AUREX MARKET",
+  "description": "Multi-vendor e-commerce marketplace for Sri Lanka with Customer shopping, Seller management, and Admin dashboard powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

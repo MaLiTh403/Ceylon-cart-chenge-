@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Registry of administrator UIDs with elevated marketplace privileges",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Verified admin email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when granted" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Marketplace user profile with protected role and account status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "SELLER", "ADMIN"] },
+        "photoUrl": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "district": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "si", "ta"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "fullName", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped under users/{userId}/cart",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerOwnerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "maxStock": { "type": "integer" },
+        "selectedColor": { "type": "string" },
+        "selectedSize": { "type": "string" },
+        "selected": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "sellerId", "price", "quantity", "maxStock", "selected", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product scoped under users/{userId}/wishlist",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "inStock": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "price", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Sri Lankan delivery address scoped under users/{userId}/addresses",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "houseNumber": { "type": "string" },
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "instructions": { "type": "string" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "houseNumber", "street", "city", "district", "postalCode", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User notification scoped under users/{userId}/notifications",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "read", "createdAt"]
+    },
+    "Seller": {
+      "title": "Seller",
+      "description": "Multi-vendor seller profile requiring admin approval before publishing",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "description": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "district": { "type": "string" },
+        "brNumber": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "rating": { "type": "number" },
+        "totalSales": { "type": "number" },
+        "logoUrl": { "type": "string" },
+        "demoSeed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "shopName", "description", "email", "phone", "address", "district", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category with subcategories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "subcategories": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconName", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product listing owned by an approved seller",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerOwnerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "brand": { "type": "string" },
+        "sku": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "images": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "specifications": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "soldCount": { "type": "integer" },
+        "flashDeal": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING", "REJECTED", "INACTIVE"] },
+        "demoSeed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerOwnerId", "sellerName", "title", "description", "categoryId", "brand", "price", "originalPrice", "stock", "images", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing multi-vendor items and demo payment status",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "sellerIds": { "type": "array" },
+        "sellerOwnerIds": { "type": "array" },
+        "items": { "type": "array" },
+        "deliveryAddress": { "type": "object" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["DEMO_CARD", "DEMO_WALLET", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID_DEMO", "FAILED_DEMO", "COD_PENDING", "REFUNDED_DEMO"] },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "REFUNDED"] },
+        "trackingNotes": { "type": "string" },
+        "demoRecord": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "sellerIds", "sellerOwnerIds", "items", "deliveryAddress", "subtotal", "deliveryFee", "discount", "total", "paymentMethod", "paymentStatus", "orderStatus", "demoRecord", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Simulated DEMO payment transaction record",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["DEMO_CARD", "DEMO_WALLET", "COD"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUCCESS_DEMO", "FAILED_DEMO", "PENDING_COD", "REFUNDED_DEMO"] },
+        "reference": { "type": "string" },
+        "demoTransaction": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "customerId", "paymentMethod", "amount", "currency", "status", "reference", "demoTransaction", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product rating and review",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "verifiedPurchase": { "type": "boolean" },
+        "demoSeed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon code",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "minOrderValue": { "type": "number" },
+        "expiryMillis": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "minOrderValue", "expiryMillis", "active", "createdAt", "updatedAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Configurable marketplace parameters such as delivery fee",
+      "type": "object",
+      "properties": {
+        "colomboDeliveryFee": { "type": "number" },
+        "islandwideDeliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "currency": { "type": "string" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["colomboDeliveryFee", "islandwideDeliveryFee", "freeDeliveryThreshold", "currency", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "Admin", "description": "Admin UID registry" },
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/users/{userId}/cart/{productId}": { "schema": "CartItem", "description": "Persistent customer cart" },
+    "/users/{userId}/wishlist/{productId}": { "schema": "WishlistItem", "description": "Persistent customer wishlist" },
+    "/users/{userId}/addresses/{addressId}": { "schema": "Address", "description": "Customer Sri Lankan delivery addresses" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": "AppNotification", "description": "Customer notification centre" },
+    "/sellers/{sellerId}": { "schema": "Seller", "description": "Multi-vendor seller applications and shops" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Marketplace categories" },
+    "/products/{productId}": { "schema": "Product", "description": "Marketplace product catalog" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Marketplace orders" },
+    "/transactions/{transactionId}": { "schema": "Transaction", "description": "Demo payment transactions" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Product reviews and ratings" },
+    "/coupons/{couponId}": { "schema": "Coupon", "description": "Promotional coupon codes" },
+    "/app_settings/{settingId}": { "schema": "AppSetting", "description": "Configurable delivery and store settings" }
+  }
+}
